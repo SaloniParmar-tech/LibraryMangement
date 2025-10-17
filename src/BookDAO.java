@@ -1,6 +1,7 @@
 import java.sql.*;
 
 public class BookDAO {
+
     public void addBook(Book book) {
         String query = "INSERT INTO books (title, author, quantity) VALUES (?, ?, ?)";
         try (Connection conn = DBConnection.getConnection();
@@ -20,11 +21,13 @@ public class BookDAO {
         try (Connection conn = DBConnection.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(query)) {
+
             System.out.println("\n📚 List of Books:");
             while (rs.next()) {
                 System.out.println(rs.getInt("id") + ". " + rs.getString("title") +
                         " by " + rs.getString("author") + " (Qty: " + rs.getInt("quantity") + ")");
             }
+
         } catch (SQLException e) {
             e.printStackTrace();
         }

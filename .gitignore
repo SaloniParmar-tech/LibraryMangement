@@ -1,0 +1,19 @@
+# Build
+/out/
+/bin/
+
+# Java
+*.class
+*.log
+
+# IDEs
+.vscode/
+.idea/
+*.iml
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# Optional: if you don't want to commit jars
+# /lib/

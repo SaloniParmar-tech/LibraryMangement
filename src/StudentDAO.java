@@ -1,6 +1,7 @@
 import java.sql.*;
 
 public class StudentDAO {
+
     public void addStudent(Student student) {
         String query = "INSERT INTO students (name) VALUES (?)";
         try (Connection conn = DBConnection.getConnection();
@@ -18,10 +19,12 @@ public class StudentDAO {
         try (Connection conn = DBConnection.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(query)) {
+
             System.out.println("\n👩‍🎓 List of Students:");
             while (rs.next()) {
                 System.out.println(rs.getInt("id") + ". " + rs.getString("name"));
             }
+
         } catch (SQLException e) {
             e.printStackTrace();
         }
